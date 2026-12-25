@@ -4,6 +4,19 @@
       "title": "Work Experience",
       "items": [
         {
+          "title": "Derivative Path Inc. - Associate Engineer, AI-Lab",
+          "date": "2026 - Present",
+          "description": "Building AI products and internal platforms for derivatives pricing and sales. Shipped a full-stack derivatives pricing agent in Python and .NET that wraps proprietary pricing APIs in a custom tool-calling layer to quote transactions, automating first-pass responses to 45% of inbound emails. Built a client and deal management platform with automated CRM synchronization, replacing manual lead entry across all internal systems and giving the sales team a single pipeline view from prospect to close.",
+          "tags": [
+            "AI Agents",
+            "Python",
+            ".NET",
+            "Derivatives Pricing",
+            "Full-Stack Development",
+            "CRM Integration"
+          ]
+        },
+        {
           "description": "Researching and prototyping neural network models to improve traditional quantitative methods in derivatives pricing and risk measurement. Building deep learning models (feedforward, CNNs, RNNs/LSTMs, transformers) to replace Monte Carlo based methods. Designing experiments comparing neural models against benchmark analytical solutions and traditional numerical methods. Developing data pipelines for generating training data from pricing engines and preprocessing financial time series. Analyzing accuracy, stability, computational performance, and potential latency improvements for complex derivatives and portfolio risk metrics.",
           "tags": [
             "Deep Learning",
