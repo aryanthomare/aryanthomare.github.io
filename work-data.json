@@ -78,6 +78,38 @@
       "title": "Projects",
       "items": [
         {
+          "title": "EagleEye \u2014 Seeing People Through Walls in Mixed Reality",
+          "date": "2026",
+          "description": "A mixed reality system that shows where people are in the next room. Wyze cameras stream to a PC, which places each person on the floor and sends the positions to a Meta Quest 3S, where a Unity app draws a box around them in passthrough, aligned to a saved spatial anchor. Setup is a walkthrough with the headset on: posed passthrough photos are matched with DISK and LightGlue and triangulated into a 3D map of the room, and each security camera's position is solved from that map. Touching a camera's lens with the controller fixes its position, so the lens can be calibrated without a printed board. A background check notices when a camera has been moved and places it again; in a live test it recovered from four moves by hand, the largest 57 cm and 32 degrees. YOLOE finds people and a 3D body model (NLF) places those who are sitting or partly hidden. A shared Kalman tracker merges all cameras into one numbered box per person and estimates how far each video feed lags by comparing the paths two cameras saw of the same walker. Tracking across several cameras has been tested in simulation so far, with a median error of about 10 cm for a walking person. A browser control panel shows the camera picture and a live 3D view of the room.",
+          "tags": [
+            "Mixed Reality",
+            "Computer Vision",
+            "Python",
+            "Unity",
+            "Meta Quest",
+            "PyTorch",
+            "Multi-Camera Tracking",
+            "Camera Calibration"
+          ],
+          "link": "https://github.com/aryanthomare/EagleEye"
+        },
+        {
+          "title": "Toolbox \u2014 Electronics Inventory and CAD Library for AI Agents",
+          "date": "2026",
+          "description": "A self-hosted inventory of electronics and hardware parts that people browse on the web and AI agents use through an MCP server. Each part has photos, a quantity, a location and a CAD model for designing enclosures around it. A connected agent such as Claude Code follows a built-in research guide: it identifies a part from a photo, finds the manufacturer's drawings, writes a build123d script and uploads the resulting STEP file with a source recorded for every dimension. The server reads each STEP file in a separate process, so a bad file can't crash it, and rejects a model whose recorded size is more than 0.1 mm from its geometry or that claims datasheet accuracy while relying on an estimate. Agents can't mark a model verified or delete a part, and their CAD scripts are stored but never run on the server. The web page has its own agent, built on OpenCode and a self-hosted LLM, which asks for approval before it adds a part, runs a command or uploads to Onshape. Parts are plain files in a Git repository, so every change is a commit and a deleted part can be restored. Each push to main is tested and built into a Docker image that the home server installs by itself, returning to the previous version if the new one doesn't start.",
+          "tags": [
+            "Python",
+            "MCP Server",
+            "CAD Automation",
+            "FastAPI",
+            "AI Agents",
+            "build123d",
+            "Onshape API",
+            "Docker"
+          ],
+          "link": "https://github.com/aryanthomare/toolbox"
+        },
+        {
           "title": "WebGPU Federated Training \u2014 PyTorch Models on Browser GPUs",
           "date": "2026",
           "description": "A system that trains PyTorch models across the GPUs of ordinary devices on a local network, with nothing to install beyond Chrome: a laptop or phone opens a link and joins the run. A Python host traces the whole training step (forward pass, backward pass and optimizer) into a graph of low-level PyTorch operations, and a JavaScript runtime executes that graph with hand-written WGSL compute kernels. Each round, the host sizes every device's share of the data from its measured speed so that an RTX 5080, an Apple M4 and an iPhone finish at about the same time, then averages the weights they send back. Devices can drop out and rejoin mid-run, and an asynchronous mode applies results as they arrive, weighted by staleness. It covers MLPs, CNNs and nanoGPT-style transformers with SGD, AdamW or Muon; those three devices together took a 0.8M-parameter character-level GPT to a validation loss of 1.45 on Shakespeare in about 75 seconds. Tiled matrix multiplies, fused element-wise kernels and shared GPU buffers bring a full MLP training step to 6.8 TFLOP/s on the RTX 5080 and 1.1 TFLOP/s on the M4, and each device times two matrix-multiply kernels on the real model to pick the faster one. A Python reference interpreter recomputes samples of every device's work during a run, which exposed a data race in one kernel that gave wrong results on the iPhone while the other devices passed. A live dashboard shows devices, transfers, loss curves and verification results.",
@@ -90,7 +122,8 @@
             "JavaScript",
             "Transformers",
             "GPU Optimization"
-          ]
+          ],
+          "link": "https://github.com/aryanthomare/WebGPU-Distrubuted-Training"
         },
         {
           "title": "SmartKnob \u2014 Haptic Desktop Control Knob",
@@ -186,6 +219,7 @@
             "FastAPI"
           ],
           "title": "Distributed PyTorch Training on Raspberry Pi Clusters",
+          "link": "https://github.com/aryanthomare/MultiPiTraining",
           "description": "A distributed training orchestration system for PyTorch models on Raspberry Pi clusters. Provides SSH-based provisioning, heterogeneous data parallelism with capacity-aware batch scaling, real-time thermal monitoring via GPIO/PWM fan control, and a FastAPI dashboard with WebSocket live visualization. Implements advanced DDP concepts including gradient reweighting, checkpoint broadcasting, and gloo-backend communication on ARM hardware.",
           "date": "2026"
         },
@@ -259,7 +293,8 @@
             "Data Visualization",
             "Machine Learning"
           ],
-          "title": "Linear Classifier / Perceptron Algorithm Visualizer"
+          "title": "Linear Classifier / Perceptron Algorithm Visualizer",
+          "link": "https://github.com/aryanthomare/linsep"
         },
         {
           "tags": [
@@ -306,6 +341,7 @@
         },
         {
           "title": "N-Body Gravity Simulation",
+          "link": "https://github.com/aryanthomare/Gravity",
           "tags": [
             "Simulation",
             "Physics",
@@ -329,6 +365,7 @@
           "description": "Elevator simulation using GUI to show movement in a 10-floor building. Includes realistic elevator animations and button functionality on each floor and inside the elevator.",
           "date": "2019",
           "title": "Elevator GUI Simulation",
+          "link": "https://github.com/aryanthomare/ELEVATOR_PROJECT",
           "tags": [
             "Simulation",
             "Animation",
