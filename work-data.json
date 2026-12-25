@@ -78,6 +78,21 @@
       "title": "Projects",
       "items": [
         {
+          "title": "WebGPU Federated Training \u2014 PyTorch Models on Browser GPUs",
+          "date": "2026",
+          "description": "A system that trains PyTorch models across the GPUs of ordinary devices on a local network, with nothing to install beyond Chrome: a laptop or phone opens a link and joins the run. A Python host traces the whole training step (forward pass, backward pass and optimizer) into a graph of low-level PyTorch operations, and a JavaScript runtime executes that graph with hand-written WGSL compute kernels. Each round, the host sizes every device's share of the data from its measured speed so that an RTX 5080, an Apple M4 and an iPhone finish at about the same time, then averages the weights they send back. Devices can drop out and rejoin mid-run, and an asynchronous mode applies results as they arrive, weighted by staleness. It covers MLPs, CNNs and nanoGPT-style transformers with SGD, AdamW or Muon; those three devices together took a 0.8M-parameter character-level GPT to a validation loss of 1.45 on Shakespeare in about 75 seconds. Tiled matrix multiplies, fused element-wise kernels and shared GPU buffers bring a full MLP training step to 6.8 TFLOP/s on the RTX 5080 and 1.1 TFLOP/s on the M4, and each device times two matrix-multiply kernels on the real model to pick the faster one. A Python reference interpreter recomputes samples of every device's work during a run, which exposed a data race in one kernel that gave wrong results on the iPhone while the other devices passed. A live dashboard shows devices, transfers, loss curves and verification results.",
+          "tags": [
+            "WebGPU",
+            "PyTorch",
+            "Federated Learning",
+            "WGSL",
+            "Python",
+            "JavaScript",
+            "Transformers",
+            "GPU Optimization"
+          ]
+        },
+        {
           "title": "SmartKnob \u2014 Haptic Desktop Control Knob",
           "date": "2026",
           "description": "A programmable force-feedback knob for controlling a computer, built end to end from the circuit board to the desktop software. A custom ESP32-S3 motor-driver PCB drives a brushless motor that makes the knob feel different per task, with clicks, smooth scrolling and springy stops at the ends of a range. The firmware handles motor control and the haptic effects, and the knob connects over USB or Bluetooth, working on its own as a volume knob. A companion Windows app sets system and per-app volume exactly, turns the knob into a scroll, zoom or arrow-key controller, and lets the user tune how each mode feels. A 3D-printed enclosure and knob cap were designed parametrically in Onshape around the board and motor.",
